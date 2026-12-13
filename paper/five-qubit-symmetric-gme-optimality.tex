@@ -1,0 +1,266 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{Exact Global Optimality and Uniqueness of the Maximally Entangled 5-Qubit Permutation-Symmetric Pure State}
+\author{Ronak Patel (Avon Labs)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}Among unit complex binary quintics in the Bombieri norm, we determine the least squared spectral norm and classify all minimizers. The square pyramid previously identified for symmetric five-qubit states is the unique optimizer up to collective rotation and phase. We combine a quantitative rigidity estimate at five product contacts with a finite cover of four real six-dimensional boxes. Two exact arithmetic programs verify 296,843 product witnesses and 326 local leaves.\end{abstract}
+\section{Statement}
+We minimize squared maximum product overlap \(\Lambda\) on the symmetric unit sphere, equivalently maximizing \(E_G=-\log_2\Lambda\). Write a complex binary quintic as
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle P(X,Y)=\sum_{j=0}^5 \sqrt{\binom5j}\,c_jX^{5-j}Y^j,\qquad  \|P\|_B^2=\sum |c_j|^2,\quad  \|P\|_\infty=\max_{|X|^2+|Y|^2=1}|P(X,Y)|.$}
+\end{equation}
+The Dicke vector of weight \(j\) is the equal sum of the \(\binom5j\) bit strings of that weight divided by the square root of their count. Thus the \(c_j\) are precisely orthonormal Dicke coordinates. Taking \(X,Y\) to be the conjugate one-qubit components gives the symmetric product overlap. Unitary substitution preserves both norms by the symmetric tensor realization. Scalar phases absorb the distinction between \(U(2)\) and \(SU(2)\).
+
+Let \(x\) be the unique positive root of
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle p(X)=4X^4+4X^3+4X^2-X-1,\quad y=\sqrt{1-x^2},\quad  b=\frac{1-x^5}{xy^4},\quad K=b^2/5,\quad M=(1+K)^{-1}.$}
+\end{equation}
+Set \(P_*=X^5+bXY^4\).
+
+\textbf{Theorem 1.} Every quintic satisfies
+
+\begin{equation}
+\|P\|_\infty^2\ge M\|P\|_B^2.
+\end{equation}
+The nonzero equality cases are precisely scalar multiples of unitary substitutions of \(P_*\). In particular the unit minimizer is strict on the quotient by collective \(SU(2)\) rotations and phase. Its Dicke amplitudes are \(\sqrt M,0,0,0,\xi,0\), where \(\xi=\sqrt{1-M}\). The symmetric five-qubit optimum is \(\Lambda_5^*=M\), and \(E_G^*(5)=-\log_2 M\) lies strictly between 1.74226894803458823626 and 1.74226894803458823627. The two expansions below are truncated downward with error below one unit of the last place.
+
+\begin{equation}
+\begin{aligned}  M&=0.29889922303584485766091555863240524202936985688488550\ldots\\  \xi&=0.83731760817753924882681092291899257079791759794382594\ldots \end{aligned}
+\end{equation}
+The theorem concerns pure states in the symmetric subspace. Its interpretation for arbitrary product tests uses the symmetric product theorem of Hübener et al. [1]. For the norm inequality itself, the displayed definitions suffice.
+
+\section{The five contacts and the algebraic parameters}
+Take \(X=v=\cos(\theta/2)\), \(Y=\sqrt{1-v^2}e^{i\varphi}\), \(0\le v\le1\). The squared overlap for the normalized family with coefficient \(d\ge0\) is
+
+\begin{equation}
+\frac{v^{10}+2d v^6(1-v^2)^2\cos(4\varphi)+d^2v^2(1-v^2)^4}{1+d^2/5}.
+\end{equation}
+The maximizing azimuth for positive interior terms has cosine \(+1\). A minus sign in the state merely rotates the azimuth by \(\pi/4\). The unnormalized amplitude stays at most one exactly when \(d\le f(v)=(1-v^5)/(v(1-v^2)^2)\) for all interior \(v\). Differentiation gives
+
+\begin{equation}
+f'(v)=p(v)/(v^2(1-v)^2(1+v)^3).
+\end{equation}
+Both endpoint limits of \(f\) are infinite. The Sturm chain starts with \(p,p'\) and takes negative Euclidean remainders. Its signs at 0 and 1 are computed by the primary verifier, with a variation drop of one. Equivalently Descartes gives one positive root and \(p(0)<0<p(1)\). Hence \(b=\min f\), attained only at \(x\). The five contacts are the pole and \((x,y i^j)\), \(0\le j<4\). The south pole gives zero. Factoring \(X(X^4+bY^4)\) gives one axial spinor and a regular square of spinors with modulus ratio \(b^{1/4}\), the square-pyramid constellation.
+
+For \(d<b\) the normalized pole exceeds the candidate. For \(d>b\) evaluate at \((x,y)\). The function \((x^5+dxy^4)/\sqrt{1+d^2/5}\) increases and then decreases, since the derivative has the sign of \(xy^4-dx^5/5\). Its limit squared is \(5x^2y^8>M\). This proves strict optimality within the family as well.
+
+The primitive minimal polynomials for \(M,\xi\), respectively, are
+
+\begin{equation}
+\begin{aligned}g(T)&=12824T^4-32316T^3+27634T^2-9141T+1024,   \\g(1-T^2)&=12824T^8-18980T^6+7630T^4-475T^2+25 .\end{aligned}
+\end{equation}
+Indeed \(N=5X^2(1-X^2)^4,\ D=N+(1-X^5)^2\) give \(D^4g(N/D)\equiv0\bmod p\). All three polynomials are irreducible modulo 3, without degree loss. The verifiers use trial divisors and the finite-field Frobenius criterion respectively. The indicated positive isolations and substitutions determine the desired branches.
+
+\section{Canonical form and two preliminary bounds}
+For a nonzero form compactness gives a positive maximum, since a polynomial vanishing on the unit sphere vanishes by homogeneity. Rotate a maximizer to the north pole, choose phase, and divide by its amplitude. Now \(c_0=1\) and the supremum is one. At \((1,re^{i\alpha})/\sqrt{1+r^2}\) the linear coefficient of the squared modulus is \(2\sqrt5\Re(c_1e^{i\alpha})\). It cannot be positive in any direction, so \(c_1=0\). The quadratic coefficient then equals \(2\sqrt{10}\Re(c_2e^{2i\alpha})-5\), giving \(|c_2|^2\le5/8\). Undoing scaling multiplies this bound by \(|c_0|^2\). No uniqueness or strict curvature of the maximizing point is assumed.
+
+For perspective put \(s_j=|c_j|^2\). Azimuthal averaging at \(t=|Y|^2\) gives
+
+\begin{equation}
+(1-t)^5+\sum_{j=2}^5\binom5j t^j(1-t)^{5-j}s_j\le1.
+\end{equation}
+At \(t=2/3\), multiply by \(243/80\). Adding half the bound on \(s_2\) and \(3/5\) of \(s_5\le1\) gives \(\sum_{2}^5s_j\le63/16\). The vector \((5/8,7/4,9/16,1)\) has slack \(5t(1-t)(3t-2)^2(3t+4)/16\) for every latitude. Thus this relaxation gives exactly \(16/79\).
+
+For a unit vector write \(F\) for squared product overlap. The normalized Haar average of the \(k\)-fold tensor power of the product projector is the fully symmetric \(5k\)-qubit projector divided by \(5k+1\), by invariance, irreducibility on its support and trace one. In particular \(\int F=1/6\). For two copies, symmetrizing ten slots groups permutations by the number \(j\) exchanged between blocks. There are \(\binom5j^2\) choices of the first block's positions with that count, out of \(\binom{10}5\). Internal permutations act trivially and the partial swap has expectation \(\operatorname{tr}\rho_j^2\) by contracting the two copies, where \(\rho_j\) is the reduced state. Its rank is at most \(\min(j,5-j)+1\) by symmetry and Schmidt decomposition. Consequently
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle \max F\ge6\int F^2=\frac6{11\binom{10}5}  \sum_{j=0}^5\binom5j^2\operatorname{tr}\rho_j^2\ge281/1386 .$}
+\end{equation}
+These benchmarks motivate retaining phase information in the global computation.
+
+\section{Quantitative local rigidity}
+\textbf{Lemma 1 (five-contact rigidity).} If \(\|P\|_\infty\le1,\ \|P\|_B^2\ge1+K\) and \(P\) lies within Bombieri distance \(5\cdot10^{-6}\) of \(P_*\) up to unitary substitution and phase, then it is on that orbit.
+
+\textbf{Proof.} First position the nearby copy at \(P_*\). Put \(\delta=5\cdot10^{-6}\). A local maximum in the cap \(r=|Y/X|\le\delta\) occurs in its interior. In fact the unnormalized numerator on the boundary has modulus at most
+
+\begin{equation}
+|c_0|+b r^4+\delta\sqrt{(1+r^2)^5-1}  < |c_0|(1+r^2)^{5/2}.
+\end{equation}
+Here \(|c_0|\ge1-\delta\), the square root is below \(2.24r\), and the denominator growth is at least \(2.5r^2\). Rotate this local maximum to the pole. The one-qubit rotation differs from identity in operator norm by at most \(\arctan r\le\delta\), and the tensor fifth power by at most \(5\delta\) by telescoping. The distance before phase adjustment is at most \((1+5\sqrt{1+K})\delta<51\cdot10^{-6}\). Stationarity kills the first coefficient as in Section 3. Global phase and axial rotation make \(c_0,c_4\) real positive. Taking their moduli cannot increase their errors and leaves the other magnitudes unchanged.
+
+Write
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle z=x^5,\ h=1-z,\ c_0=1-u,\quad  (A,B,h+D,F)=(\sqrt{10}c_2x^3y^2,\sqrt{10}c_3x^2y^3,\sqrt5 c_4xy^4,c_5y^5).$}
+\end{equation}
+Here \(D\) is a real perturbation, and \(F\) now denotes a complex coefficient. Let \(E^2=|A|^2+|B|^2+|F|^2\). The three multipliers for \(A,B,F\) are below .55, so \(E\le1/20000\). Also \(0\le u\le10^{-4}\), \(|D|\le10^{-4}\). All terminating decimals in the proof stand for rationals.
+
+Define \(w_j=(\binom5j x^{10-2j}y^{2j})^{-1}\), \(W=w_2|A|^2+w_3|B|^2+w_5|F|^2\). Direct substitution gives
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle .022<z<.023,\quad 2.34<K<2.35,\quad 4.79<2K/h<4.81,\quad  (w_2,w_3,w_5)<(15.85,4.41,3.42)$}
+\end{equation}
+componentwise. The norm hypothesis gives
+
+\begin{equation}
+(2-u)u\le a_0 D+W,\qquad a_0=2K/h+KD/h^2\in(4.78,4.82).
+\end{equation}
+For \(s=1,i,-1,-i\) set \(A_s=s^2A,\ B_s=s^3B,\ F_s=sF\). The original four ring tests imply
+
+\begin{equation}
+\Re(A_s+B_s+F_s)\le L=zu-D.
+\end{equation}
+Averaging gives \(L\ge0\). Hence \((2-u-a_0z)u+a_0L\le W\), so \(u\le9E^2,\ L\le W/4.78<4E^2\) for \(E>0\), and \(|D|\le4E^2\). If \(E=0\) these inequalities already force \(u=D=0\).
+
+The nonnegative list \(L-\Re(A_s+B_s+F_s)\) has mean \(L\). Each normalized Fourier coefficient has modulus at most \(L\). The modes 2 and 1 therefore give
+
+\begin{equation}
+|\Re A|\le4E^2,\qquad |\Delta|\le8E^2,\quad \Delta=F+\overline B.
+\end{equation}
+With \(a=\Im A\) this implies
+
+\begin{equation}
+W\le15.85a^2+7.83|B|^2+56E^3,\quad  a^2+2|B|^2\ge(1-16E-80E^2)E^2 .
+\end{equation}
+\subsection*{Moving the four ring contacts}
+We now move each ring test in two real directions and adjust the phase of its real-part test. Write \(a_s=\Im A_s,\ P_s=\Re B_s,\ Q_s=\Im B_s\) and take
+
+\begin{equation}
+t=-3P_s/2,\quad \alpha=5a_s,\quad \beta=a_s/2+2Q_s,\quad w=t+i\alpha.
+\end{equation}
+Use \((x,ys e^w)\) divided by its Euclidean length. Multiplication by \(e^{-4w-i\beta}\) before taking real parts gives
+
+\begin{equation}
+\begin{aligned}J_s&=\Re\left[e^{-i\beta}\left(h+D+z(1-u)e^{-4w}  + A_s e^{-2w}+B_s e^{-w}+F_s e^w\right)\right]  -R(t)\le0,\\ R(t)&=e^{-4t}(x^2+y^2e^{2t})^{5/2}.\end{aligned}
+\end{equation}
+Here \(R'(0)=-4z,\ R''(0)=R_2=10x^2y^2+16z^2\). Through quadratic order, retaining the exact constant and linear coefficient perturbations, the expression is
+
+\begin{equation}
+\begin{aligned}  -L+\Re(A_s+B_s+F_s)  &-\tfrac12h\beta^2+8zt^2-\tfrac12z(4\alpha+\beta)^2\\  &+(2\alpha+\beta)a_s-2tP_s+2\beta Q_s-\tfrac12 R_2t^2 . \end{aligned}
+\end{equation}
+Indeed \(F_s=-\overline{B_s}+s\Delta\). The derivative terms involving \(s\Delta\) and \(\Re A_s\) are of third order. Averaging, \(a_s^2=a^2\), both \(P_s^2,Q_s^2\) average to \(|B|^2/2\), and \(a_sQ_s\) averages to zero. The average displayed expression becomes
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle -L+\left(10.5-\frac{h/4+z(41/2)^2}{2}\right)a^2  +\left(2.5-\frac9{16}(R_2-16z)\right)|B|^2.$}
+\end{equation}
+The two coefficients exceed 5.7 and 1.73 respectively.
+
+For clarity, the following absolute errors are in units of \(E^3\). The exponential tail beyond degree \(n\) is at most \(1.01 |v|^{n+1}/(n+1)!\) for \(|v|\le29E\), by the power series.
+
+\begin{table}[htbp]\centering\small\caption{Absolute remainder bounds in units of \(E^3\)}\medskip
+\begin{tabularx}{\linewidth}{p{.28\linewidth}cX}\toprule
+Omitted terms & Upper bound & Reason\\\midrule
+constant \(h+D\) & 1 & cosine fourth-order remainder and \(\lvert D\rvert\beta^2/2\), with \(\lvert\beta\rvert\le2.5E\)\\
+\(z e^{-4w-i\beta}\) & 95 & exponent modulus at most \(29E\), degree two retained\\
+\(-zu\) times exponential increment & 7 & \(.023\cdot9\cdot29\cdot1.01\)\\
+\(A_s\) exponential tail & 130 & exponent modulus at most \(16E\), degree one retained\\
+\(-2t\Re A_s\) & 12 & \(3E\cdot4E^2\)\\
+\(B_s,F_s\) exponential tails & 65 & both exponent moduli are at most \(8E\) since \(1.5^2+7.5^2<64\)\\
+\(s\Delta\) derivative & 64 & exponent modulus at most \(8E\)\\
+\(R\) & 57 & \(\lvert R'''\rvert\le100,\ \lvert t\rvert\le1.5E\)\\
+\bottomrule\end{tabularx}\end{table}
+For the last row, putting \(v=y^2e^{2t}/(x^2+y^2e^{2t})\) gives the first three logarithmic derivatives of \(R\) as \(-4+5v,10v(1-v),20v(1-v)(1-2v)\). Their absolute bounds are \(4,2.5,5\) and \(R\le1.01\), giving \(1.01(64+30+5)<100\).
+
+Substituting \(L\le W/4.78\) costs at most another \(12E^3\) beyond the two quadratic terms. The total error is below \(450E^3\). Thus
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle 0\ge \operatorname{avg}J_s\ge  2a^2+.09|B|^2-450E^3  \ge E^2\left(.045(1-16E-80E^2)-450E\right).$}
+\end{equation}
+The parenthesis is strictly positive throughout the indicated range. This forces \(E=0\) and proves the lemma. The moving tests supply the positive second variation on the real kernel of the first-order contact constraints. A Hessian of the maximum itself would be inappropriate at a multiple contact.
+
+\section{Reduction to four closed boxes}
+Suppose a nonzero competitor has squared ratio at most \(M\). Use Section 3 to write \(P=X^5+Q\) in canonical position, with \(\|Q\|_B^2\ge K\) and \(Q\) supported on weights 2 through 5. Interpolate with \(X^5\) to obtain
+
+\begin{equation}
+P_0=X^5+\frac{\sqrt K}{\|Q\|_B}Q .
+\end{equation}
+Convexity gives \(\|P_0\|_\infty\le1\) and \(\|P_0\|_B^2=1+K\). We will show that \(P_0\) is on the orbit of \(P_*\).
+
+Choose an index \(k\in\{2,3,4,5\}\) maximizing the modulus of a residual Dicke coefficient. Rotate \(Y\) so this coefficient is positive. After dividing residual coefficients by that largest one, write \(u_k=1\) and take the real and imaginary parts of the other \(u_j\) in ascending index order as the six-vector \(v\). Then
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle P_0=X^5+\frac{\sqrt K}{T(v)}  \sum_{j=2}^5\sqrt{\binom5j}\,u_j X^{5-j}Y^j,\qquad  T(v)=\sqrt{1+|v|^2}.$}
+\end{equation}
+Each pair lies in the closed unit disk. The first pair can be placed in the first quadrant. In fact the residual rotations by \(2\pi/k\) act on its coordinate of index \(j\) by a group of order \(k/\gcd(k,j)\), respectively \(2,3,2,5\) for the four charts. Complex conjugation permits an argument in \([0,\pi/(k/\gcd(k,j))]\). It preserves the target orbit since \(P_*\) is real. Zero entries and ties pose no problem. Thus the initial box is \([0,1]^2\times[-1,1]^4\) in each chart.
+
+The normalized vector map \(v\mapsto(1,v)/T(v)\) has derivative norm at most one, since its derivative is orthogonal projection divided by \(T\). Therefore chart distance \(3\cdot10^{-6}\) implies Bombieri distance at most \(\sqrt K\,3\cdot10^{-6}<5\cdot10^{-6}\).
+
+There are two local reference vectors used by the certificate. In chart 4 use \(v=0\). In chart 3 use the coefficients of
+
+\begin{equation}
+P_*(xX-y e^{-i\pi/3}Y,\ yX+x e^{-i\pi/3}Y).
+\end{equation}
+The new constant is one by contact, and stationarity gives zero linear term. Before the \(Y\)-phase the real Dicke coefficients are
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle d_j=\frac{\binom5j x^{5-j}(-y)^j+  b\left[\binom4j x^{j+1}y^{4-j}-\binom4{j-1}x^{j-1}y^{6-j}\right]}{\sqrt{\binom5j}},$}
+\end{equation}
+with invalid binomial terms omitted. Since \(d_3<0\), divide the phased residual by \(-d_3\). In real chart coordinates this reference is within \(2\cdot10^{-12}\) per component of
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle 10^{-12}\big(184289714209,319199148322,-72869496005,126213669403,-268885961181,-465724146207\big).$}
+\end{equation}
+Both verifiers bound this substitution. The lemma handles every box contained in the specified ball around either corresponding reference.
+
+\section{Finite exclusion certificate}
+For a witness of integers \((X,Y_1,Y_2,a,b',w)\), let \(Y=Y_1+iY_2,\ C=a+ib'\), with \(X\ge0,\ C\ne0,\ w>0\). Evaluate at the normalized spinor in direction \((X,Y)\) and project onto the real part after multiplication by \(C/|C|\). Supremum at most one implies
+
+\begin{equation}
+\resizebox{.91\linewidth}{!}{$\displaystyle \sum_{j=2}^5\sqrt{K\binom5j}  \Re(C X^{5-j}Y^j u_j)  \le \left(\sqrt{(X^2+|Y|^2)^5|C|^2}-aX^5\right)T(v).$}
+\end{equation}
+Round the radical upward to an integer, optionally adding one at an exact square, and divide by the resulting positive parenthesis. This yields a necessary affine inequality \(g_0+g\cdot v\le T(v)\). Coefficients for a free complex coordinate are the real part and the \textbf{negative} imaginary part. A positive weighted sum with weights \(w\) gives \(G_0+G\cdot v\le mT(v)\), where \(m=\sum w\). Any strict reverse inequality throughout a box excludes it. This inference uses no sampled approximation to the supremum.
+
+Each gzip text stream is a preorder binary tree, one record per line, starting at the initial box of Section 5. Read the records as follows.
+
+\noindent\textbullet{} Record 0 bisects the longest side, taking the first index in a tie, lower child first. Both children are closed.
+
+\noindent\textbullet{} Record -1 certifies that at least one complex pair has squared distance from the origin strictly greater than one throughout the box.
+
+\noindent\textbullet{} Record -2 certifies the \textbf{entire} box is inside one of the local balls from Section 5 in its corresponding chart.
+
+\noindent\textbullet{} A positive integer \(n\) is followed on that line by \(n\) witness sextuples in the order above. Their sum excludes the box.
+
+The primary replay uses center \(m_c\) and half-widths \(h_c\), scaled by \(D_0=2^{40}\). It floors each \(\sqrt{K\binom5j}\) at scale \(S=2^{96}\) using rational bounds. Each complex numerator component divided by the rounded denominator is checked to have absolute value at most 16. The second flooring costs less than one more scaled unit. Thus subtracting \(120m\) from the scaled intercept covers all seven errors, since \(7(16+1)=119\) and each coordinate modulus is at most one. Let \(\widehat G\) denote these conservative coefficients. For \(r=D_0 v\), choose \(t=\lfloor\sqrt{D_0^2+|m_c|^2+|h_c|^2}\rfloor\). The replay verifies
+
+\begin{equation}
+2t(D_0\widehat G_0+\widehat G\cdot r)  > S m(t^2+D_0^2+|r|^2)
+\end{equation}
+by minimizing each separable concave quadratic at its worse endpoint. Arithmetic-geometric mean now gives the desired strict reverse inequality.
+
+The independent replay instead uses a rational lower approximation \(K_0\le K\) common to all terms, a ceiling square root in the denominator and integer square roots of the squared components at scale \(10^{25}\), restoring signs. Decreasing the common factor is legitimate since the right side is nonnegative. It charges seven scaled units per weight, checks positivity and compares squares at all 64 corners. Affine minus a positive multiple of \(T\) is concave, so its minimum is bounded below by the smallest vertex value. The two programs use different root calculations, arithmetic and traversals. Both require complete consumption of all four trees.
+
+\begin{table}[htbp]\centering\small\caption{Exact certificate counts by dominant Dicke index}\medskip
+\begin{tabular}{rrrrrr}\toprule
+Dominant index & Splits & Disk leaves & Local leaves & Affine leaves & Witnesses\\\midrule
+2 & 382 & 25 & 0 & 358 & 1,574\\
+3 & 64,449 & 88 & 254 & 64,108 & 244,534\\
+4 & 13,418 & 27 & 72 & 13,320 & 46,040\\
+5 & 1,166 & 42 & 0 & 1,125 & 4,695\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Completion of the proof of Theorem 1.} The trees constitute a finite proof of the following alternative for each feasible chart point. Either a necessary product inequality fails or the local lemma applies. The first option contradicts feasibility. Hence \(P_0\) is on the specified orbit.
+
+Finally, if the residual scaling factor were strictly below one, the convex combination defining \(P_0\) would have modulus strictly below one at every point except the pole, since \(|X^5|<1\) there. Every orbit copy has five distinct contacts. Thus the factor equals one and \(P=P_0\). Together with Section 2 this proves the theorem, including global uniqueness and strict local optimality modulo collective \(SU(2)\) and global phase.
+
+\section{Verification and scope}
+Run both programs from the repository root.
+\begin{verbatim}
+python3 -B verify_primary.py
+python3 -B verify_independent.py
+\end{verbatim}
+The run receipt records both outputs. Each program rejects 16 malformed or altered examples. The tree generator uses floating-point optimization for discovery only. No inference depends on its rounding, convergence or selection of witnesses. The proof combines analysis with exact finite arithmetic. The programs check arithmetic identities, constants, bounds and coverage. The tensor, calculus and convexity arguments require mathematical review.
+
+For the second replay's rational substitutions, Newton refinement is followed by an exact sign bracket of radius \(10^{-105}\) and square roots are floored to 112 decimal places. To see the error allowance directly, throughout \(.466<x<.467\) one has \(.88<y<.89,\ xy^4>.27,\ |y'|<1\). The partial derivatives of \(b\) in \(x,y\) have magnitudes below 30 there. Each \(d_j\) is a sum of at most three monomials with binomial factors at most ten, degree five in \(x,y\) and at most linear in \(b<4\). Their changes are below \(10^{-99}\) including the square-root divisions. Since \(|d_3|>1.27\) at the computed point, the subsequent ratios and all reported scalar substitutions have errors below \(10^{-90}\). The first replay uses rational intervals directly.
+
+\section{Prior work and limitations}
+Martin et al. [2] numerically identify the five-qubit pyramid, with a minus sign removable by an axial rotation. Their Table I also gives the polynomial \(25-475q+7630q^2-18980q^3+12824q^4\) for the overlap deficit \(q=1-M\), equivalent to the polynomial above. Their Eq. (9) gives the strict Haar bound \(M>1/6\) in our convention. Aulbach, Markham and Murao [3] (Sec. VI B, Eqs. (30)–(33)) already give the five contacts, the quartic for \(x\), and the amplitude ratio \(b/\sqrt5\). Those facts are prior art. The proposed contribution is the unrestricted exclusion and quantitative rigidity proof.
+
+Giraud et al. [4] develop the symmetric spin tensor representation and reduced-state characterization of anticoherence. Bohnet-Waldraff, Braun and Giraud [5] study tensor eigenvalues and entanglement criteria. We found no two- or three-copy proof of global six-qubit optimality there. The search also considered best rank-one approximation ratios and the work of Friedland and Wang [6] on computing spectral norms. Computing the norm of a given state and minimizing it over states are different problems. Our targeted search found no earlier proof of the global quintic inequality. It cannot establish priority or completeness through 2026. No result for a different degree is assumed.
+
+\textbf{AI assistance and review.} AI systems assisted with the mathematical development, code and manuscript. A separate Gemini model reviewed the reasoning and code, replayed the certificates and tested perturbations and corrupted inputs. This is independent AI review. Human peer review and formal verification of the full proof remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{r1} R. Hübener et al. (2009). \emph{The geometric measure of entanglement for symmetric states.} \href{https://arxiv.org/abs/0905.4822}{arXiv:0905.4822}
+\bibitem{r2} J. Martin, O. Giraud, P. A. Braun, D. Braun and T. Bastin (2010). \emph{Multiqubit symmetric states with high geometric entanglement.} \href{https://arxiv.org/abs/1003.0593}{arXiv:1003.0593}
+\bibitem{r3} M. Aulbach, D. Markham and M. Murao (2010). \emph{The maximally entangled symmetric state in terms of the geometric measure.} \href{https://arxiv.org/abs/1003.5643}{arXiv:1003.5643}
+\bibitem{r4} O. Giraud et al. (2014). \emph{Tensor representation of spin states.} \href{https://arxiv.org/abs/1409.1106}{arXiv:1409.1106}
+\bibitem{r5} F. Bohnet-Waldraff, D. Braun and O. Giraud (2016). \emph{Tensor eigenvalues and entanglement of symmetric states.} \href{https://arxiv.org/abs/1608.03537}{arXiv:1608.03537}
+\bibitem{r6} S. Friedland and L. Wang (2018). \emph{Spectral norm of a symmetric tensor and its computation.} \href{https://arxiv.org/abs/1808.03864}{arXiv:1808.03864}
+\end{thebibliography}\end{document}
